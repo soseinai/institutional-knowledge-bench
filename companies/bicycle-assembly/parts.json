@@ -1,0 +1,25 @@
+{
+  "rule": "split-v2",
+  "stories": {
+    "s01": "silent-validation",
+    "s02": "feedback",
+    "s03": "feedback",
+    "s04": "feedback",
+    "s05": "feedback",
+    "s06": "feedback",
+    "s07": "feedback",
+    "s08": "silent-test",
+    "s09": "feedback",
+    "s10": "silent-test",
+    "s11": "feedback",
+    "s12": "feedback",
+    "s13": "silent-validation",
+    "s14": "feedback",
+    "s15": "feedback",
+    "s16": "feedback",
+    "s17": "silent-test",
+    "s18": "feedback",
+    "s19": "feedback",
+    "s20": "feedback"
+  }
+}
