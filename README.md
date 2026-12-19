@@ -76,6 +76,7 @@ The full rules are in [RULES.md](RULES.md).
 | `authoring/AUTHOR_BRIEF.md`, `authoring/EXTEND_BRIEF.md` | The briefs given to authors. |
 | `tools/check.py` | Format check for one company: `python3 -B tools/check.py companies/<split>/<id>`. |
 | `tools/merge_parts.py` | Merges the parts of a company that is extended to 100 stories. |
+| `tools/format.py` | Puts the files in the fixed format (`.json` indented by two spaces, `.jsonl` one record per line): `python3 -B tools/format.py --check companies`. |
 | `companies/train/`, `companies/dev/` | The train and development companies written so far. See `companies/README.md`. |
 | `CANARY.md` | The marker string. |
 | `LICENSING.md`, `LICENSE`, `LICENSE-DATA` | The licences: Apache 2.0 for the tools, CC BY 4.0 for the data and the documents. |

@@ -36,7 +36,7 @@ def main(folder):
     tasks.sort(key=lambda t: (order[t["story"]], t["id"]))
     company = json.loads((folder / "company.json").read_text())
     company["stories_target"] = len(stories)
-    (folder / "company.json").write_text(json.dumps(company, indent=1, ensure_ascii=False) + "\n")
+    (folder / "company.json").write_text(json.dumps(company, indent=2, ensure_ascii=False) + "\n")
     for name, rows in (("stories.jsonl", stories), ("tasks.jsonl", tasks + nulls)):
         (folder / name).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
     print(f"{folder}: {len(stories)} stories, {len(tasks) + len(nulls)} tasks; parts merged {merged}; "
