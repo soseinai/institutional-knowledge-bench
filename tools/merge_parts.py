@@ -9,7 +9,8 @@ Author files (EXTEND_BRIEF.md) and the check that must pass before one is merged
     tasks.nulls.jsonl                            more null tasks               check.py --nulls
 New stories go to stories.jsonl. New tasks go to tasks.jsonl: they are not assigned to a part
 yet, and `split.py` assigns them. This tool never changes the part files train/, validation/,
-test/. It works for a company that is assigned and for one that is not.
+test/. In a company whose option order is random already (`order.py`), the new tasks get a
+random option order here, in tasks.jsonl and in their author file. It works for a company that is assigned and for one that is not.
 
 A file that is merged already is skipped, so the command can run again after more files are
 finished. It prints what it merged and what waits.
@@ -18,7 +19,7 @@ finished. It prints what it merged and what waits.
 import json, re, sys
 from pathlib import Path
 
-import check
+import check, order
 
 
 def jsonl(rows):
@@ -40,11 +41,14 @@ def merged_state(rows, have):
 
 
 def add_tasks(folder, new):
-    """Append tasks to tasks.jsonl (the tasks that are not assigned yet), in the fixed order."""
+    """Append tasks to tasks.jsonl (the tasks that are not assigned yet), in the fixed order.
+    In a company whose option order is random already (order.py), the new tasks get theirs now."""
     loose_file = folder / "tasks.jsonl"
     loose = check.read(loose_file) if loose_file.exists() else []
     loose = sorted(loose + new, key=lambda t: check.task_order(t["id"]))
     loose_file.write_text(jsonl(loose))
+    if new and order.done(folder):
+        order.shuffle(folder, only={t["id"] for t in new})
 
 
 def merge_story_parts(folder, merged, waiting):
