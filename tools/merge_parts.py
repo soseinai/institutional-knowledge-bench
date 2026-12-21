@@ -10,7 +10,8 @@ Author files (EXTEND_BRIEF.md) and the check that must pass before one is merged
 New stories go to stories.jsonl. New tasks go to tasks.jsonl: they are not assigned to a part
 yet, and `split.py` assigns them. This tool never changes the part files train/, validation/,
 test/. In a company whose option order is random already (`order.py`), the new tasks get a
-random option order here, in tasks.jsonl and in their author file. It works for a company that is assigned and for one that is not.
+random option order here, in tasks.jsonl and in their author file. It works for a company that
+is assigned and for one that is not.
 
 A file that is merged already is skipped, so the command can run again after more files are
 finished. It prints what it merged and what waits.
